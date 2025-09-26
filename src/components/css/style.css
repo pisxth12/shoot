@@ -1,0 +1,4 @@
+.transition_left_offcanvas{
+    transition: all 300ms;
+    width: 100%;
+}

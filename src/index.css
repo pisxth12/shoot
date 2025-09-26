@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body{
+        font-family: "Press Start 2P", system-ui;
+        font-weight: 400;
+        font-style: normal;
+}
+
+.slate_stand{
+        background-color: #f5f5f5;
+}
+.slate_stand_hover:hover{
+        background-color: #c4c4c485;
+}
