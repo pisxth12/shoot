@@ -34,7 +34,7 @@ const LeftBar = ({setLeftOffcanvas}) => {
               onClick={()=>setLeftOffcanvas(false)}
               
               className="login flex items-center cursor-pointer ">
-              <i class="fa-regular fa-user text-xl"></i>
+              <i className="fa-regular fa-user text-xl"></i>
               <h5>Log in</h5>
               </Link>
             </li>

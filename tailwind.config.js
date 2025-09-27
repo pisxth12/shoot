@@ -7,12 +7,16 @@ export default {
   theme: {
     extend: {
       backgroundColor:{
-        graySHOOT:"#4d4d4d"
+        graySHOOT:"#4d4d4d",
+        pinkSHOOT:"#de4e85"
       },
       colors:{
-        graySHOOT:"#4d4d4d"
+        graySHOOT:"#4d4d4d",
+        pinkSHOOT:"#de4e85"
       }
     },
   },
-  plugins: [],
+  plugins: [
+     require('tailwind-scrollbar-hide')
+  ],
 }

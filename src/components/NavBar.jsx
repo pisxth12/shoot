@@ -5,7 +5,7 @@ import LeftBar from "./LeftBar";
 
 const NavBar = ({ setSearchOpen}) => {
   const [leftOffcanvas , setLeftOffcanvas] = useState(false)
-
+  const {setCartOpen} = useContext(MyContext);
     useEffect(() => {
     if (leftOffcanvas) {
       document.body.style.overflow = "hidden";
@@ -47,12 +47,12 @@ const NavBar = ({ setSearchOpen}) => {
        
 
         <div className="header-main flex  gap-5 items-center ">
-          <div className="logo w-[125px]">
+          <Link to={"/"} className="logo w-[125px]">
             <img
               src="https://shoot-xyz.online/cdn/shop/files/shoot_1.jpg?v=1730025008&width=225"
               alt=""
             />
-          </div>
+          </Link>
           <ul className="lg:block gap-5  my-auto hidden ">
             <Link className="px-2">Shop</Link>
             <Link className="px-2 text-graySHOOT">Contact</Link>
@@ -70,12 +70,16 @@ const NavBar = ({ setSearchOpen}) => {
           </div>
           
           
-          <div className="cart ">
+          <div 
+          onClick={()=>setCartOpen(true)}
+          className="cart ">
             <i className="fa-solid fa-cart-shopping"></i>
           </div>
         </div>
       </div>
-      <div className="indent-0 lg:hidden fixed h-screen w-full ">
+      <div className={`indent-0 lg:hidden fixed h-screen w-full bg-slate-500/10
+              ${!leftOffcanvas ? "hidden" : "block"}
+        `}>
            {leftOffcanvas && <LeftBar setLeftOffcanvas={setLeftOffcanvas} />}
         </div>
     </nav>

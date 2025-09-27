@@ -1,10 +1,10 @@
 import React, { createContext, useState } from 'react'
 export const MyContext = createContext();
 const UseContext = ({children}) => {
-  const [listOpen , setListOpen] = useState(false)
+  const [cartOpen , setCartOpen] = useState(false)
   return (
     
-    <MyContext.Provider value={{listOpen}}>
+    <MyContext.Provider value={{cartOpen ,setCartOpen}}>
         {children}
     </MyContext.Provider>
   )
