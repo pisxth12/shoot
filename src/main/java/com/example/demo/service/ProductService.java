@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+
 import com.example.demo.apiResponse.ApiResponse;
 import com.example.demo.model.Product;
 import com.example.demo.repository.ProductRepository;
@@ -8,6 +9,7 @@ import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,7 +21,7 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
-//    get all product
+    //    get all product
     public ApiResponse<List<Product>> getAllProducts(){
         List<Product> products = productRepository.findAll();
         return new ApiResponse<>(
@@ -29,7 +31,7 @@ public class ProductService {
         );
     }
 
-//    get product by id
+    //    get product by id
     public ApiResponse<Product> getProductById(Long id){
         Optional<Product> product = productRepository.findById(id);
         if(product.isPresent()){
@@ -47,7 +49,7 @@ public class ProductService {
         }
     }
 
-//    create product
+    //    create product
     public ApiResponse<Product> createProduct(Product product){
         Product created = productRepository.save(product);
         return new ApiResponse<>(
@@ -57,29 +59,32 @@ public class ProductService {
         );
     }
 
-//    update product
-    public ApiResponse<Product> updateProduct(Long id , Product updatedProduct){
+    //    update product
+    public ApiResponse<Product> updateProduct(Long id, Product updatedProduct) {
         Optional<Product> existingProduct = productRepository.findById(id);
-        if(existingProduct.isPresent()){
+        if(existingProduct.isPresent()) {
             Product product = existingProduct.get();
-            product.setName(product.getName());
-            product.setImage1(product.getImage1());
-            product.setImage2(product.getImage2());
-            product.setPrice(product.getPrice());
-            product.setDescription(product.getDescription());
-            product.setCategory(product.getCategory());
-            product.setCreatedAt(product.getCreatedAt());
-            product.setUpdatedAt(product.getUpdatedAt());
+            product.setName(updatedProduct.getName());
+            product.setImage1(updatedProduct.getImage1());
+            product.setImage2(updatedProduct.getImage2());
+            product.setImage3(updatedProduct.getImage3());
+            product.setImage4(updatedProduct.getImage4());
+            product.setImage5(updatedProduct.getImage5());
+            product.setImage6(updatedProduct.getImage6());
+            product.setPrice(updatedProduct.getPrice());
+            product.setDescription(updatedProduct.getDescription());
+            product.setCategory(updatedProduct.getCategory());
+            product.setUpdatedAt(LocalDateTime.now()); // update timestamp
 
             productRepository.save(product);
             return new ApiResponse<>(
                     true,
-                    "Product updated successfullly",
+                    "Product updated successfully",
                     product
             );
 
-        }else {
-            return  new ApiResponse<>(
+        } else {
+            return new ApiResponse<>(
                     false,
                     "Product not found",
                     null
@@ -88,7 +93,8 @@ public class ProductService {
     }
 
 
-//    delete product
+
+    //    delete product
     public ApiResponse<Void> deleteProduct(Long id){
         if(productRepository.existsById(id)){
             productRepository.deleteById(id);

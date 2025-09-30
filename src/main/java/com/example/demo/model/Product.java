@@ -27,6 +27,18 @@ public class Product {
     @Column(length = 1000)
     private String image2;
 
+    @Column(length = 1000)
+    private String image3;
+
+    @Column(length = 1000)
+    private String image4;
+
+    @Column(length = 1000)
+    private String image5;
+
+    @Column(length = 1000)
+    private String image6;
+
     @Column(nullable = false)
     private Double price;
 
