@@ -6,6 +6,10 @@ import LeftBar from "./LeftBar";
 const NavBar = ({ setSearchOpen}) => {
   const [leftOffcanvas , setLeftOffcanvas] = useState(false)
   const {setCartOpen} = useContext(MyContext);
+  const {addToCart , productCart} = useContext(MyContext)
+  console.log(productCart);
+  
+
     useEffect(() => {
     if (leftOffcanvas) {
       document.body.style.overflow = "hidden";
@@ -54,8 +58,11 @@ const NavBar = ({ setSearchOpen}) => {
             />
           </Link>
           <ul className="lg:block gap-5  my-auto hidden ">
-            <Link className="px-2">Shop</Link>
-            <Link className="px-2 text-graySHOOT">Contact</Link>
+            <Link to={"/"}
+            className={`px-2 border-b-2`}>Shop</Link>
+            <Link
+            to={"https://www.instagram.com/shoot.xyz/"}
+            className="px-2 text-graySHOOT">Contact</Link>
           </ul>
         </div>
 
@@ -72,12 +79,19 @@ const NavBar = ({ setSearchOpen}) => {
           
           <div 
           onClick={()=>setCartOpen(true)}
-          className="cart ">
+          className="cart relative">
             <i className="fa-solid fa-cart-shopping"></i>
+            {productCart.length > 0 &&(
+              <span style={{fontSize:"10px"}} className="font-sans font-bold -top-1 left-4 bg-red-500 h-[20px] w-[20px] rounded-full absolute flex justify-center items-center text-white">
+              {addToCart}
+            </span>
+            )
+
+            }
           </div>
         </div>
       </div>
-      <div className={`indent-0 lg:hidden fixed h-screen w-full bg-slate-500/10
+      <div className={`indent-0  z-50 lg:hidden fixed h-screen w-full bg-slate-500/10
               ${!leftOffcanvas ? "hidden" : "block"}
         `}>
            {leftOffcanvas && <LeftBar setLeftOffcanvas={setLeftOffcanvas} />}

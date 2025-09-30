@@ -10,6 +10,8 @@ import LoginForm from "./auth/LoginForm";
 import RegisterForm from "./auth/RegisterForm";
 import AddProduct from "./admin/AddProduct";
 import CartOffcavas from "./components/CartOffcavas";
+import ProductDetail from "./components/ProductDetail";
+import Footer from "./components/Footer";
 
 
 const App = () => {
@@ -20,12 +22,16 @@ const App = () => {
       <BrowserRouter>
         <NavBar setSearchOpen={setSearchOpen} />
         <CartOffcavas/>
+
         <Routes>
           <Route path="/" element={<Products />} />
           <Route path="/authentication" element={<LoginForm/>}/>
-          <Route path="/admin" element={<AddProduct/>}/>
+          <Route path="/seth_Is_An_admin" element={<AddProduct/>}/>
+          <Route path="/productDetail/:id"  element={<ProductDetail/>}/>
+
         </Routes>
         {searchOpen && <SearchBar setSearchOpen={setSearchOpen} />}
+        <Footer/>
       </BrowserRouter>
     </UseContext>
   )

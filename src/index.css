@@ -14,3 +14,6 @@ body{
 .slate_stand_hover:hover{
         background-color: #c4c4c485;
 }
+.cursor-pointer{
+        cursor: pointer;
+}

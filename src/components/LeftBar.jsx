@@ -14,15 +14,15 @@ const LeftBar = ({setLeftOffcanvas}) => {
   return (
     <div 
     
-    className={`inset-0  flex  z-30  transition-opacity transition_left_offcanvas
+    className={`inset-0  flex  z-50  transition-opacity transition_left_offcanvas  
     ${setVisible ? "opacity-100 ": "opacity-0"}
     `}
     >
         <div className="offcanvas  bg-white w-full  h-[670px] md:w-1/2 flex flex-col justify-between ">
          <nav className='mt-5'>
             <ul className='flex flex-col text-xl'>
-                <Link className='px-5 py-2 slate_stand slate_stand_hover'>Shop</Link>
-                <Link className='px-5 py-2 slate_stand_hover'>Contact</Link>
+                <Link onClick={()=>setLeftOffcanvas(false)} to={"/"} className='px-5 py-2 slate_stand slate_stand_hover'>Shop</Link>
+                <Link to={"https://www.instagram.com/shoot.xyz/"} className='px-5 py-2 slate_stand_hover'>Contact</Link>
             </ul>
          </nav>
            

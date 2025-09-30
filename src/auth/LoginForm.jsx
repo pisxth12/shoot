@@ -1,11 +1,13 @@
 import axios from "axios";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function AuthForm() {
   const [isLogin, setIsLogin] = useState(true); // true = login, false = register
   const [form, setForm] = useState({ username: "", email: "", password: "", confirmPassword: "" });
   const [message, setMessage] = useState("");
 
+  const navigate = useNavigate()
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
@@ -14,12 +16,24 @@ export default function AuthForm() {
 
     try {
       if (isLogin) {
-        // Login
+        
         const res = await axios.post("http://localhost:8080/api/auth/login", {
           email: form.email,
           password: form.password,
         });
-        setMessage("✅ " + res.data);
+        setMessage("✅ " + res.data.message);
+        navigate("/")
+
+        const userRole = res.data.role;
+
+        console.log(userRole);
+        
+        if(userRole==="ADMIN"){
+          navigate("/seth_Is_An_admin");
+        }else{
+          navigate("/")
+        }
+
       } else {
         // Register
         if (form.password !== form.confirmPassword) {
